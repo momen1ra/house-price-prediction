@@ -1,5 +1,4 @@
 king-county-house-sales-analysis/
-housing.csv
 __pycache__/
 .ipynb_checkpoints/
 *.log
