@@ -19,6 +19,7 @@ subprocess.run([sys.executable, '-m', 'pip', 'install', "-q", "pandas", "numpy",
 
 
 import os
+import subprocess
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -28,10 +29,26 @@ BASE_DIR = r"C:\Users\Momen\Documents\Default Project\house_price_project"
 if os.path.isdir(BASE_DIR):
     os.chdir(BASE_DIR)
 
-if not os.path.isdir("king-county-house-sales-analysis"):
-    subprocess.run(["git", "clone", "-q", "https://github.com/46n/king-county-house-sales-analysis.git"], check=True)
-
 file_path = os.path.join("king-county-house-sales-analysis", "data", "housing.csv")
+
+if not os.path.isfile(file_path):
+    try:
+        subprocess.run(
+            [
+                "git",
+                "clone",
+                "-q",
+                "https://github.com/46n/king-county-house-sales-analysis.git",
+            ],
+            check=True,
+        )
+    except Exception:
+        os.makedirs(os.path.dirname(file_path), exist_ok=True)
+        import urllib.request
+        urllib.request.urlretrieve(
+            "https://raw.githubusercontent.com/46n/king-county-house-sales-analysis/main/data/housing.csv",
+            file_path,
+        )
 
 df = pd.read_csv(file_path)
 
