@@ -1,0 +1,7 @@
+king-county-house-sales-analysis/
+__pycache__/
+.ipynb_checkpoints/
+*.log
+streamlit.log
+st_err.log
+st_out.log
