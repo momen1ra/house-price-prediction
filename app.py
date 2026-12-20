@@ -189,6 +189,7 @@ if page == "Home":
             .value_counts()
             .sort_index()
         )
+        bins.index = [str(interval) for interval in bins.index]
         st.bar_chart(bins)
 
     if insights:
