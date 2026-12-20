@@ -141,3 +141,9 @@ Saved artifacts are loaded on startup — **no retraining is required**.
 `tools/verify_final.py` checks the executed notebook automatically: zero error outputs, zero code comments, all cells executed, markdown explanations present, all eight required plot types, all ten analytical questions, ≥5 insights, every experiment E01–E09 present with outputs, tree visualization, specificity / ROC-AUC, model size and inference time, and the three bonus features.
 
 Latest run: **87 cells, 0 errors, 0 comments, all cells executed.**
+
+---
+
+## 10. Study Guide
+
+`House_Price_Study_Guide.pdf` is a 19-page review document generated directly from the executed notebook and saved artifacts. It covers the project overview, dataset, preprocessing methodology, EDA (ten questions, six insights, eleven figures), evaluation protocol, full results tables, experiments E01–E09, the three bonus challenges, the Streamlit application pages and the reproduction steps — everything needed to study or demo the project.
